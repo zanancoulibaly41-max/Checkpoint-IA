@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Galerie Produits</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f4f4;
+      color:#222;
+      transition:0.4s;
+      min-height:100vh;
+      padding:40px;
+    }
+
+    /* MODE SOMBRE */
+    body.dark{
+      background:#121212;
+      color:white;
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:30px;
+    }
+
+    /* BOUTON THEME */
+    .theme-btn{
+      display:block;
+      margin:0 auto 40px;
+      padding:12px 20px;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:16px;
+      background:#222;
+      color:white;
+      transition:0.3s;
+    }
+
+    body.dark .theme-btn{
+      background:white;
+      color:#222;
+    }
+
+    /* GALERIE */
+    .gallery{
+      display:flex;
+      justify-content:center;
+      gap:25px;
+      flex-wrap:wrap;
+    }
+
+    /* CARTES */
+    .card{
+      width:300px;
+      background:white;
+      border-radius:15px;
+      overflow:hidden;
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+
+      /* Animation fondu */
+      opacity:0;
+      transform:translateY(40px);
+      animation:fadeIn 1s forwards;
+      transition:0.4s;
+    }
+
+    body.dark .card{
+      background:#1f1f1f;
+      color:white;
+    }
+
+    .card:nth-child(1){
+      animation-delay:0.2s;
+    }
+
+    .card:nth-child(2){
+      animation-delay:0.5s;
+    }
+
+    .card:nth-child(3){
+      animation-delay:0.8s;
+    }
+
+    /* IMAGE */
+    .card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    /* CONTENU */
+    .card-content{
+      padding:20px;
+      text-align:center;
+    }
+
+    .price{
+      margin:15px 0;
+      font-size:20px;
+      font-weight:bold;
+      color:#ff6600;
+    }
+
+    /* EFFET SURVOL */
+    .card:hover{
+      transform:translateY(-10px) scale(1.03);
+      box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    /* BOUTON */
+    .btn{
+      padding:10px 18px;
+      border:none;
+      border-radius:8px;
+      background:#ff6600;
+      color:white;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#e65c00;
+    }
+
+    /* ANIMATION */
+    @keyframes fadeIn{
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Galerie de Produits</h1>
+  <p>Ce site à été générer par Couluibaly Zanan Allassane</p>
+
+  <!-- Bouton Theme -->
+  <button class="theme-btn" id="themeToggle">
+    🌙 Mode Sombre
+  </button>
+
+  <!-- Galerie -->
+  <div class="gallery">
+
+    <!-- Carte 1 -->
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1000&auto=format&fit=crop" alt="Chaussure">
+      
+      <div class="card-content">
+        <h2>Chaussure Sport</h2>
+        <p>Chaussure moderne et confortable.</p>
+        <div class="price">45 000 FCFA</div>
+        <button class="btn">Acheter</button>
+      </div>
+    </div>
+
+    <!-- Carte 2 -->
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000&auto=format&fit=crop" alt="Montre">
+      
+      <div class="card-content">
+        <h2>Montre Luxe</h2>
+        <p>Élégance et précision au quotidien.</p>
+        <div class="price">80 000 FCFA</div>
+        <button class="btn">Acheter</button>
+      </div>
+    </div>
+
+    <!-- Carte 3 -->
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1000&auto=format&fit=crop" alt="Téléphone">
+      
+      <div class="card-content">
+        <h2>Smartphone</h2>
+        <p>Performance rapide et design premium.</p>
+        <div class="price">250 000 FCFA</div>
+        <button class="btn">Acheter</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Sélection du bouton
+    const themeToggle = document.getElementById("themeToggle");
+
+    // Changement de thème
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+
+      // Changer le texte du bouton
+      if(document.body.classList.contains("dark")){
+        themeToggle.textContent = "☀️ Mode Clair";
+      } else {
+        themeToggle.textContent = "🌙 Mode Sombre";
+      }
+    });
+  </script>
+
+</body>
+</html>
